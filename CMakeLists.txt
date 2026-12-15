@@ -9,9 +9,12 @@ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O3 -Wall")
 set(CMAKE_BUILD_TYPE Debug)
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 
+find_package(Eigen3 REQUIRED NO_MODULE)
+
 include_directories(${CMAKE_SOURCE_DIR}/inc)
 
 add_library(sim STATIC ${CMAKE_SOURCE_DIR}/src/quad.cpp)
+target_link_libraries(sim PRIVATE Eigen3::Eigen)
 
 add_executable(quad-sim ${CMAKE_SOURCE_DIR}/src/main.cpp)
-target_link_libraries(quad-sim PRIVATE sim)
+target_link_libraries(quad-sim PRIVATE sim Eigen3::Eigen)
