@@ -45,7 +45,7 @@ quad_state Quadrotor::step(double rotor_velos[4], double dt) {
 	const Vector3d torque = wrench.tail<3>();
 
 	// Calculate acceleration
-	const Vector3d a_lin = -GRAV * e3 + (state.rot.toRotationMatrix() * torque) / mass;
+	const Vector3d a_lin = -GRAV * e3 + (state.rot.toRotationMatrix() * thrust) / mass;
 	const Vector3d a_agl = inertia.inverse() *  (torque - state.velo_ang.cross(inertia * state.velo_ang));
 
 	// Integrate
