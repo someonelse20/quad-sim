@@ -3,32 +3,38 @@
 
 #include <Eigen/Core>
 #include <Eigen/Dense>
+#include <Eigen/Geometry>
 
-#define G 9.81
+#define GRAV 9.81
 
 using Eigen::Matrix3d;
 using Eigen::Vector3d;
-using Eigen::Vector4d;
+using Eigen::Quaterniond;
+
+struct quad_state {
+	Vector3d pos = Vector3d::Zero();
+	Vector3d velo_linear = Vector3d::Zero();
+	Vector3d velo_angular = Vector3d::Zero();
+	Quaterniond rot = Quaterniond::Identity();
+};
 
 class Quadrotor {
 private:
+	const Vector3d e3 = Vector3d(0.0, 0.0, 1.0);
+
 	const double mass;
 	const double thrust_coef;
 	const double drag_coef;
-	const double rotor_len;
 	const Matrix3d inertia;
 
+	Vector3d rotor_pos[4];
+
 public:
-	struct quad_state {
-		Vector3d pos = Vector3d::Zero();
-		Vector3d velo_linear = Vector3d::Zero();
-		Vector3d velo_angular = Vector3d::Zero();
-		Vector4d rot = Vector4d::Zero();
-	};
+	quad_state state;
 
-	Quadrotor(double mass, double thrust_coef, double drag_coef, double rotor_len, Matrix3d inertia);
+	Quadrotor(double mass, double thrust_coef, double drag_coef, Matrix3d inertia, double rotor_len);
 
-	quad_state step(Vector4d rotor_velos);
+	quad_state step(double rotor_velos[4], double dt);
 };
 
 
