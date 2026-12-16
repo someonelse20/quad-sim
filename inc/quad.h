@@ -18,16 +18,6 @@ private:
 	const double rotor_len;
 	const Matrix3d inertia;
 
-	double rotor_force(double velo);
-	double thrust_force(double rotor_velos[4]);
-
-	double drag_torque(double velo);
-	double thrust_torque(double thrust_force);
-	double torque(double drag_torque, double thrust_force);
-
-	Vector3d accel_linear(double foo);
-	Vector3d accel_angular(double foo);
-
 public:
 	struct quad_state {
 		Vector3d pos = Vector3d::Zero();
@@ -38,7 +28,7 @@ public:
 
 	Quadrotor(double mass, double thrust_coef, double drag_coef, double rotor_len, Matrix3d inertia);
 
-	quad_state step();
+	quad_state step(Vector4d rotor_velos);
 };
 
 
