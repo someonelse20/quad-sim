@@ -7,14 +7,12 @@
 
 #define GRAV 9.81
 
-using Eigen::Matrix3d;
-using Eigen::Vector3d;
-using Eigen::Quaterniond;
+using namespace Eigen;
 
 struct quad_state {
 	Vector3d pos = Vector3d::Zero();
-	Vector3d velo_linear = Vector3d::Zero();
-	Vector3d velo_angular = Vector3d::Zero();
+	Vector3d velo_lin = Vector3d::Zero();
+	Vector3d velo_ang = Vector3d::Zero();
 	Quaterniond rot = Quaterniond::Identity();
 };
 
@@ -28,6 +26,7 @@ private:
 	const Matrix3d inertia;
 
 	Vector3d rotor_pos[4];
+	MatrixXd F_;
 
 public:
 	quad_state state;
