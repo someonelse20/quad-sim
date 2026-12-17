@@ -26,7 +26,7 @@ private:
 	const Matrix3d inertia;
 
 	Vector3d rotor_pos[4];
-	MatrixXd F_;
+	Matrix<double, 6, 4> F_= Matrix<double, 6, 4>::Zero();
 
 public:
 	quad_state state;
