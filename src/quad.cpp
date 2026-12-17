@@ -27,7 +27,6 @@ Quadrotor::Quadrotor(double mass, double thrust_coef, double drag_coef, Matrix3d
 	rotor_pos[3] = Vector3d(d, -d, 0);
 
 	// Build F_ which relates rotor speed to force and torque
-	// F_ = MatrixXd::Zero(2, 4);
 	for (int i = 0; i < 4; ++i) {
 		const double spin = (i % 2 == 0) ? 1.0 : -1.0; // (-1)^(i+1), i is 1-based in the notes
 		F_.block<3, 1>(0, i) = thrust_coef * e3;
@@ -49,6 +48,8 @@ quad_state Quadrotor::step(double rotor_velos[4], double dt) {
 	const Vector3d a_lin = -GRAV * e3 + (state.rot.toRotationMatrix() * thrust) / mass;
 	const Vector3d a_agl = inertia.inverse() *  (torque - state.velo_ang.cross(inertia * state.velo_ang));
 
+	accel_lin = a_lin;
+
 	// Integrate
 	state.velo_lin+= a_lin * dt;
 	state.velo_ang += a_agl * dt;
@@ -59,6 +60,17 @@ quad_state Quadrotor::step(double rotor_velos[4], double dt) {
 	return state;
 }
 
+quad_sensors Quadrotor::sensors() {
+	const Quaterniond q_BW = state.rot.conjugate();
+
+	quad_sensors readings;
+
+	readings.gyro = state.velo_ang;
+	readings.accel = q_BW * (accel_lin + GRAV * e3);
+	readings.mag   = q_BW * mag_world;
+
+	return readings;
+}
 
 void Quadrotor::printState() {
 	Vector3d euler = state.rot.toRotationMatrix().canonicalEulerAngles(0, 1, 2);
