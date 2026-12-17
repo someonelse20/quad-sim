@@ -14,7 +14,7 @@ public:
 	const double kP, kI, kD;
 	const double gain;
 	double dt;
-	double output;
+	double out;
 
 	PID(double kP, double kI, double kD, double dt, double gain = 1.0);
 

@@ -16,9 +16,9 @@ double PID::tick(double procces_value, double set_point) {
 
 	prev_e = e;
 
-	output = p + i + d;
+	out = p + i + d;
 
-	return output * gain;
+	return out * gain;
 }
 
 void PID::reset() {
