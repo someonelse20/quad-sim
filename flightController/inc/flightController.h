@@ -18,7 +18,7 @@ private:
 	PID pid_z;
 
 public:
-	double rotor_speeds[4];
+	double rotor_speeds[4] = {0.0, 0.0, 0.0, 0.0};
 
 	FlightController(double min_rpm, double max_rpm, PID pid_x, PID pid_y, PID pid_z);
 

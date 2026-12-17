@@ -17,5 +17,11 @@ include_directories(${CMAKE_SOURCE_DIR}/flightController/inc)
 add_library(sim STATIC ${CMAKE_SOURCE_DIR}/src/quad.cpp)
 target_link_libraries(sim PRIVATE Eigen3::Eigen)
 
+add_library(
+  flightController STATIC
+  ${CMAKE_SOURCE_DIR}/flightController/src/flightController.cpp
+  ${CMAKE_SOURCE_DIR}/flightController/src/pid.cpp)
+target_link_libraries(flightController PRIVATE Eigen3::Eigen)
+
 add_executable(quad-sim ${CMAKE_SOURCE_DIR}/src/main.cpp)
-target_link_libraries(quad-sim PRIVATE sim Eigen3::Eigen)
+target_link_libraries(quad-sim PRIVATE sim flightController Eigen3::Eigen)

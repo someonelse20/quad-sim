@@ -1,5 +1,7 @@
 #include "pid.h"
 
+#include <iostream>
+
 PID::PID(double kP, double kI, double kD, double dt, double gain)
 	: kP(kP), kI(kI), kD(kD), gain(gain){}
 
@@ -17,6 +19,12 @@ double PID::tick(double procces_value, double set_point) {
 	prev_e = e;
 
 	out = p + i + d;
+
+	/*
+	std::cout << p << ","
+	          << i << ","
+	          << d << std::endl;
+	*/
 
 	return out * gain;
 }
