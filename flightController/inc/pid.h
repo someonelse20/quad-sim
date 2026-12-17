@@ -11,8 +11,8 @@ private:
 	double d = 0.0;
 
 public:
-	const double kP, kI, kD;
-	const double gain;
+	double kP, kI, kD;
+	double gain;
 	double dt;
 	double out;
 
