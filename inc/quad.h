@@ -34,6 +34,8 @@ public:
 	Quadrotor(double mass, double thrust_coef, double drag_coef, Matrix3d inertia, double rotor_len);
 
 	quad_state step(double rotor_velos[4], double dt);
+
+	void printState();
 };
 
 

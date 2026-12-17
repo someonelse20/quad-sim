@@ -1,4 +1,5 @@
 #include <Eigen/Core>
+#include <iostream>
 #include <cmath>
 
 #include "quad.h"
@@ -56,5 +57,15 @@ quad_state Quadrotor::step(double rotor_velos[4], double dt) {
 	state.rot.normalize();
 
 	return state;
+}
+
+
+void Quadrotor::printState() {
+	Vector3d euler = state.rot.toRotationMatrix().canonicalEulerAngles(0, 1, 2);
+	IOFormat fmt(4, Eigen::DontAlignCols, ", ", ", ", "", "", "[", "]");
+	cout << "pos=" << state.pos.transpose().format(fmt)
+	     << "rot=" << euler.transpose().format(fmt)
+	     << "velo_lin=" << state.velo_lin.transpose().format(fmt)
+	     << "velo_ang=" << state.velo_ang.transpose().format(fmt) << endl;
 }
 
