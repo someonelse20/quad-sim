@@ -12,6 +12,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 find_package(Eigen3 REQUIRED NO_MODULE)
 
 include_directories(${CMAKE_SOURCE_DIR}/inc)
+include_directories(${CMAKE_SOURCE_DIR}/flightController/inc)
 
 add_library(sim STATIC ${CMAKE_SOURCE_DIR}/src/quad.cpp)
 target_link_libraries(sim PRIVATE Eigen3::Eigen)
