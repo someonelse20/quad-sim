@@ -3,7 +3,7 @@
 #include <iostream>
 
 PID::PID(double kP, double kI, double kD, double dt, double gain)
-	: kP(kP), kI(kI), kD(kD), gain(gain){}
+	: kP(kP), kI(kI), kD(kD), gain(gain), dt(dt){}
 
 double PID::tick(double procces_value, double set_point) {
 	double e = set_point - procces_value;
